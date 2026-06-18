@@ -286,7 +286,6 @@
     display:flex;
     align-items:center;
     justify-content:center;
-    cursor:pointer;
   }
   .photo-tile img{
     position:absolute;
@@ -295,27 +294,12 @@
     height:100%;
     object-fit:cover;
   }
-  .photo-tile input{
-    position:absolute;
-    inset:0;
-    opacity:0;
-    width:100%;
-    height:100%;
-    cursor:pointer;
-  }
   .photo-tile .tile-label{
     font-size:12px;
     text-align:center;
     padding:8px;
     color:var(--gold-soft);
     opacity:.85;
-  }
-  .photo-tile .plus{
-    font-family:var(--font-display);
-    font-size:26px;
-    display:block;
-    color:var(--gold-soft);
-    margin-bottom:4px;
   }
   .photo-tile.has-photo .tile-content{ display:none; }
 
@@ -324,7 +308,7 @@
     background:rgba(255,255,255,0.04);
     border:1px solid rgba(240,206,143,0.25);
     border-radius:18px;
-    padding:26px;
+    padding:30px 26px;
     text-align:center;
   }
   .music-card p{
@@ -332,12 +316,74 @@
     line-height:1.9;
     color:var(--cream);
     opacity:.9;
-    margin:0 0 18px;
+    margin:0 0 22px;
   }
-  .music-card iframe{
-    width:100%;
-    border-radius:14px;
-    border:none;
+  .play-btn{
+    border:1px solid var(--gold);
+    background:transparent;
+    color:var(--gold-soft);
+    padding:13px 28px;
+    border-radius:30px;
+    font-size:15px;
+    display:inline-flex;
+    align-items:center;
+    gap:10px;
+    transition:background .25s, color .25s, transform .2s;
+  }
+  .play-btn:active{ transform:scale(.97); }
+  .play-btn:hover{ background:var(--gold); color:var(--ink); }
+  .play-icon{ font-size:13px; }
+  .eq{
+    display:flex;
+    align-items:flex-end;
+    justify-content:center;
+    gap:4px;
+    height:20px;
+    margin-top:18px;
+    opacity:.35;
+  }
+  .eq span{
+    width:4px;
+    height:6px;
+    border-radius:2px;
+    background:var(--gold-soft);
+    transition:height .2s;
+  }
+  .eq.playing{ opacity:1; }
+  .eq.playing span{ animation:eqbar 0.9s ease-in-out infinite; }
+  .eq.playing span:nth-child(1){ animation-delay:0s; }
+  .eq.playing span:nth-child(2){ animation-delay:.15s; }
+  .eq.playing span:nth-child(3){ animation-delay:.3s; }
+  .eq.playing span:nth-child(4){ animation-delay:.45s; }
+  @keyframes eqbar{
+    0%,100%{ height:6px; }
+    50%{ height:20px; }
+  }
+
+  .float-music-btn{
+    position:fixed;
+    bottom:22px;
+    left:22px;
+    width:52px;
+    height:52px;
+    border-radius:50%;
+    border:1px solid rgba(240,206,143,0.55);
+    background:rgba(36,20,49,0.85);
+    color:var(--gold-soft);
+    font-size:20px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    z-index:60;
+    box-shadow:0 10px 26px -8px rgba(0,0,0,.6);
+    backdrop-filter:blur(6px);
+  }
+  .float-music-btn.playing{
+    animation:floatpulse 1.6s ease-in-out infinite;
+  }
+  @keyframes floatpulse{
+    0%,100%{ box-shadow:0 0 0 0 rgba(217,168,87,0.45), 0 10px 26px -8px rgba(0,0,0,.6); }
+    50%{ box-shadow:0 0 0 10px rgba(217,168,87,0), 0 10px 26px -8px rgba(0,0,0,.6); }
   }
 
   /* ---------- WISHES ---------- */
@@ -426,7 +472,7 @@
         <p>كل عام وأنت أحلى أخت بالدنيا يا ريانااااا.</p>
         <p class="letter-sign">أخوك اللي يفتخر فيك أكثر مما تتخيلين ويحبك بشكل ما تتوقعينه.</p>
         <p class="letter-sign">أحبك يا بطة ❤️</p>
-        <p class="letter-sign">سلتان...</p>
+        <p class="letter-sign">سلطان...</p>
       </div>
     </div>
   </section>
@@ -452,7 +498,7 @@
         <p class="eyebrow">صور وذكريات</p>
         <h2 class="section-title">ذكريات بيننا</h2>
       </div>
-      <p class="gallery-note reveal">اضغطي على أي إطار لإضافة صورة من جوالك — المساحة جاهزة، والذكريات لك</p>
+      <p class="gallery-note reveal">صور بسيطة... ولحظات كانت أكبر من الصورة</p>
       <div class="gallery-grid reveal" id="galleryGrid">
         <!-- tiles injected by script -->
       </div>
@@ -462,12 +508,22 @@
   <section class="music-section">
     <div class="wrap">
       <div class="section-head reveal">
-        <p class="eyebrow">الصوت اللي يشبهك</p>
-        <h2 class="section-title">أغنية اليوم</h2>
+        <p class="eyebrow">المغنية اللي تشبهك</p>
+        <h2 class="section-title"></h2>
       </div>
       <div class="music-card reveal">
-        <p>The Best Day لتايلور سويفت — أول مرة سمعتها فكّرت فيك. كل مرة تشغّلينها أعرف إنها بتاخذك لحنين بسيط وحقيقي. شغّليها وخليها صوت يومك.</p>
-        <iframe title="The Best Day - Taylor Swift" src="https://open.spotify.com/embed/track/15STJF07U03vBZsQeSKEuZ?utm_source=generator&theme=0" height="152" frameborder="0" allowfullscreen="" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>
+        <p>The Best Day لتايلور سويفت</p>
+        <button class="play-btn" id="playBtn" aria-label="تشغيل الأغنية">
+          <span class="play-icon" id="playIcon">▶</span>
+          <span id="playLabel">شغّلي الأغنية</span>
+        </button>
+        <div class="eq" id="eq" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
+        <audio id="bgAudio" loop autoplay muted preload="auto">
+          <source src="song.mp3" type="audio/mpeg">
+          <source src="song.m4a" type="audio/mp4">
+          <source src="song.wav" type="audio/wav">
+          <source src="song.ogg" type="audio/ogg">
+        </audio>
       </div>
     </div>
   </section>
@@ -486,14 +542,16 @@
 
   <section class="closing">
     <div class="wrap reveal">
-      <p class="closing-msg">كل عام وأنتِ بخير، رانيا</p>
-      <p class="closing-sub">هذا الموقع هديتي لك، طريقتي إني أقول كل شي حسيته وما قلته من زمان. عقبال ١٨ سنة جاية، وأنا جنبك في كل واحدة منها.</p>
-      <p class="closing-sign">أخوك</p>
+      <p class="closing-msg">كل عام وأنتي بخير رانيا</p>
+      <p class="closing-sub">هذا الموقع هديتي لك وطريقتي في اني أقولك كل شي حسيته وما قلته من زمان عقبال ١٨ سنة جاية وأنا جنبك في كل سنة منها وأحبك.</p>
+      <p class="closing-sign">عمك وتاج راسك سلطون...</p>
     </div>
     <div class="foot-space"></div>
   </section>
 
 </main>
+
+<button class="float-music-btn" id="floatMusicBtn" aria-label="تشغيل أو إيقاف الأغنية">🎵</button>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script>
@@ -528,7 +586,7 @@
     revealEls.forEach(function(el){ el.classList.add('in-view'); });
   }
 
-  /* ---------------- gallery tiles ---------------- */
+  /* ---------------- gallery tiles (static local photos with extension fallback) ---------------- */
   var memoryLabels = [
     'أول صورة لنا',
     'رحلة لا تتكرر',
@@ -537,68 +595,67 @@
     'لحظة فخر بك',
     'صورتك المفضلة الحين'
   ];
+  var extensions = ['jpg','JPG','jpeg','JPEG','png','PNG','webp','WEBP'];
+
+  function tryLoadPhoto(basePath, onFound, onNotFound){
+    var i = 0;
+    function attempt(){
+      if(i >= extensions.length){ onNotFound(); return; }
+      var probe = new Image();
+      probe.onload = function(){ onFound(basePath + '.' + extensions[i]); };
+      probe.onerror = function(){ i++; attempt(); };
+      probe.src = basePath + '.' + extensions[i];
+    }
+    attempt();
+  }
+
   var galleryGrid = document.getElementById('galleryGrid');
   memoryLabels.forEach(function(label, idx){
     var tile = document.createElement('div');
     tile.className = 'photo-tile';
+
     var content = document.createElement('div');
     content.className = 'tile-content';
-    var plus = document.createElement('span');
-    plus.className = 'plus';
-    plus.textContent = '+';
     var span = document.createElement('span');
     span.className = 'tile-label';
     span.textContent = label;
-    content.appendChild(plus);
     content.appendChild(span);
-
-    var input = document.createElement('input');
-    input.type = 'file';
-    input.accept = 'image/*';
-    input.setAttribute('aria-label', 'إضافة صورة: ' + label);
 
     var img = document.createElement('img');
     img.alt = label;
     img.style.display = 'none';
 
-    input.addEventListener('change', function(e){
-      var file = e.target.files && e.target.files[0];
-      if(!file) return;
-      var reader = new FileReader();
-      reader.onload = function(ev){
-        img.src = ev.target.result;
-        img.style.display = 'block';
-        tile.classList.add('has-photo');
-      };
-      reader.readAsDataURL(file);
-    });
-
     tile.appendChild(content);
     tile.appendChild(img);
-    tile.appendChild(input);
     galleryGrid.appendChild(tile);
+
+    tryLoadPhoto('photos/photo' + (idx + 1), function(foundSrc){
+      img.src = foundSrc;
+      img.style.display = 'block';
+      tile.classList.add('has-photo');
+    }, function(){ /* no photo yet, keep placeholder caption */ });
   });
 
   /* ---------------- wishes list ---------------- */
   var wishes = [
-    'إن تضحكي قدر ما ضحّكتِنا',
-    'إن تسافري وتشوفي العالم بعيونك',
-    'إن تثقي بنفسك أكثر وأكثر',
-    'إن يكون عندك أصدقاء يقدّرونك',
-    'إن تكملي تسمعين أغانيك المفضلة بصوت عالي',
-    'إن تحققي كل حلم كتبتيه بسر',
-    'إن تتعلمي إن "لا" أحياناً جواب كافي',
-    'إن تسامحي نفسك أسرع',
-    'إن تبقي فضولية وتسألي ليه دايم',
-    'إن تلبسي اللي يخليك تحسين بثقتك',
-    'إن تحبي بدون خوف',
-    'إن تاخذي قراراتك وتقفي وراها',
-    'إن تضحكي على نفسك أحياناً',
-    'إن تحتفلي بكل إنجاز، حتى الصغير',
-    'إن تبقي قريبة من اللي حبهم لك صافي',
-    'إن تجربي أشياء تخوفك وتكتشفين إنك أقوى منها',
-    'إن تكتبي قصتك بنفسك، مو أحد غيرك',
-    'إن تعرفي إني هنا، دايم، في أي سنة جاية'
+    'إنك تضحكين زي ما تضحكينا',
+    'إنك تسافرين وتشوفين نيويورك',
+    'إنك تثقي بنفسك أكثر وأكثر لأنك أجمل انسانه بالدنيا',
+    'إن يكون عندك صديقاتك دايم بجنبك',
+    'ان الضحكة ابدا ما تفارق وجهك',
+    'إنك تحققي كل حلم حلمتي فيه',
+    'إنك تعرفين اني احبك اكثر من أي شخص بالدنيا',
+    'إنك ابدا ما تضايقين نفسك مهما صار',
+    'إنك تصيرين غنيييييية',
+    'إنك تلبسين أحلى وافخم الماركات',
+    'إنك ما تنسين اني دايم واقف جنبك',
+    'مدري وش اكتب عاد ضيعت',
+    'إنك تكملي تسمعين اغاني تيلور سويفت دايم',
+    'إنك دايما تكونين مبسوطة وفرحانه',
+    'إنك تجربين أشياء تخوفك وتكتشفين إنك أقوى منها',
+    'إنك تكتبين قصتك بنفسك مو أحد غيرك',
+    'إنك تعرفين إني هنا دايم وفي أي سنة جاية',
+    'إنك تعرفين اننا والله نحبك , وترا كنت ابي اخمك ذاك اليوم بس كنت مستحي 🫣'
   ];
   var arabicNumerals = ['١','٢','٣','٤','٥','٦','٧','٨','٩','١٠','١١','١٢','١٣','١٤','١٥','١٦','١٧','١٨'];
   var wishesGrid = document.getElementById('wishesGrid');
@@ -636,6 +693,51 @@
     }
   }
 
+  /* ---------------- background music ---------------- */
+  var bgAudio = document.getElementById('bgAudio');
+  var playBtn = document.getElementById('playBtn');
+  var playIcon = document.getElementById('playIcon');
+  var playLabel = document.getElementById('playLabel');
+  var eq = document.getElementById('eq');
+  var floatMusicBtn = document.getElementById('floatMusicBtn');
+
+  function setMusicUI(isPlaying){
+    if(isPlaying){
+      playIcon.textContent = '❙❙';
+      playLabel.textContent = 'وقفي الأغنية';
+      eq.classList.add('playing');
+      floatMusicBtn.classList.add('playing');
+    } else {
+      playIcon.textContent = '▶';
+      playLabel.textContent = 'شغلي الأغنية';
+      eq.classList.remove('playing');
+      floatMusicBtn.classList.remove('playing');
+    }
+  }
+
+  function toggleMusic(){
+    if(bgAudio.paused){
+      var p = bgAudio.play();
+      if(p && typeof p.catch === 'function'){ p.catch(function(){ /* file not placed yet */ }); }
+    } else {
+      bgAudio.pause();
+    }
+  }
+
+  playBtn.addEventListener('click', toggleMusic);
+  floatMusicBtn.addEventListener('click', toggleMusic);
+  bgAudio.addEventListener('play', function(){ setMusicUI(true); });
+  bgAudio.addEventListener('pause', function(){ setMusicUI(false); });
+  bgAudio.addEventListener('error', function(){ setMusicUI(false); });
+  function unmuteOnFirstTouch(){
+    bgAudio.muted = false;
+    bgAudio.play();
+    document.removeEventListener('click', unmuteOnFirstTouch);
+    document.removeEventListener('touchstart', unmuteOnFirstTouch);
+  }
+  document.addEventListener('click', unmuteOnFirstTouch);
+  document.addEventListener('touchstart', unmuteOnFirstTouch);
+
   /* ---------------- 3D cake ---------------- */
   var canvas = document.getElementById('cakeCanvas');
   var wrap = document.getElementById('cakeWrap');
@@ -649,7 +751,7 @@
     try{
       renderer = new THREE.WebGLRenderer({canvas:canvas, antialias:true, alpha:true});
     }catch(e){
-      wrap.innerHTML = '<p style="color:#f3bbc9;font-size:13px;padding:20px;">متصفحك لا يدعم عرض الكيكة ثلاثية الأبعاد، جرّبي متصفح آخر 🎂</p>';
+      wrap.innerHTML = '<p style="color:#f3bbc9;font-size:13px;padding:20px;">متصفحك ما يشغل عرض الكيكة ثلاثية الأبعاد، نادي سلطان بسررررعه 🎂</p>';
       return;
     }
     renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
@@ -713,7 +815,6 @@
     tier3.position.y = 1.55;
     group.add(tier3);
 
-    // drip dots along each tier edge
     function addDrips(radius, y, color){
       var dripMat = new THREE.MeshStandardMaterial({color:color, roughness:0.6});
       var dripCount = 16;
@@ -728,7 +829,6 @@
     addDrips(2.95, -1.42, 0xf3bbc9);
     addDrips(2.25, -0.05, 0xfbf1e4);
 
-    // sprinkles on top tier
     var sprinkleColors = [0xd9a857, 0xc9a9dd, 0x6b2942, 0xffffff];
     for(var s=0;s<46;s++){
       var sMat = new THREE.MeshStandardMaterial({color:sprinkleColors[s % sprinkleColors.length], roughness:0.5});
@@ -740,7 +840,6 @@
       group.add(sprinkle);
     }
 
-    // "18" topper sign
     var topperTexture = makeTextTexture('18');
     var topperMat = new THREE.MeshBasicMaterial({map:topperTexture, transparent:true});
     var topper = new THREE.Mesh(new THREE.PlaneGeometry(1.6,1.6), topperMat);
@@ -751,7 +850,6 @@
     topperStick.position.set(0, 2.65, 0);
     group.add(topperStick);
 
-    // candles ring
     var candleCount = 6;
     var candleRadius = 1.0;
     var flameColor = 0xffb347;
@@ -859,7 +957,7 @@
     } else {
       candlesLit = true;
       animateBlow(0);
-      blowBtn.textContent = 'اطفئي الشموع وتمنّي 🕯️';
+      blowBtn.textContent = 'طفي الشموع وتمني أمنية🕯️';
       blowBtn.classList.add('lit');
     }
   });
